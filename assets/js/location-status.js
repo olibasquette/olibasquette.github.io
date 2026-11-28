@@ -33,9 +33,11 @@
 			// Keep the fallback when the API is unreachable or its response is invalid.
 		} finally {
 			clearTimeout(timeout);
-			badge.dataset.location = label
-				? namedLocations.get(label.toLowerCase()) ?? 'elsewhere'
-				: '';
+			const normalizedLabel = label.toLowerCase();
+			const location = /^in department\b/.test(normalizedLabel)
+				? 'office'
+				: namedLocations.get(normalizedLabel);
+			badge.dataset.location = label ? location ?? 'elsewhere' : '';
 			const text = label || fallback;
 			if (value.textContent !== text) value.textContent = text;
 			setTimeout(refresh, refreshMs);
